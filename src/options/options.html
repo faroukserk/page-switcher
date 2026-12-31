@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Switcher — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero-icon">
+        <svg viewBox="0 0 128 128" width="44" height="44">
+          <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs>
+          <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#hg)"/>
+          <rect x="20" y="26" width="52" height="76" rx="11" fill="#fff" fill-opacity="0.28"/>
+          <rect x="49" y="27" width="58" height="76" rx="12" fill="#fff"/>
+          <path d="M82 38 L63 68 H78 L71 91 L94 59 H78 L85 38 Z" fill="#4f46e5"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Page Switcher</h1>
+        <p>Instant page and individual text translation — settings are saved automatically.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Languages</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span class="label">Default target language</span>
+          <select id="target-lang" class="select"></select>
+          <span class="desc">Language pages and text are translated into.</span>
+        </label>
+        <label class="field">
+          <span class="label">Default source language</span>
+          <select id="source-lang" class="select"></select>
+          <span class="desc">Auto-detect works for most pages and mixed text.</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Individual text translation</h2>
+
+      <div class="field">
+        <span class="label">When you select text on a web page</span>
+        <div class="radio-group">
+          <label class="radio-card">
+            <input type="radio" name="selection-mode" value="auto">
+            <span><strong>Auto-translate</strong><small>Show the translation card right next to your selection</small></span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="selection-mode" value="icon">
+            <span><strong>Floating icon</strong><small>Show a small button — click it to translate (less popups)</small></span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="selection-mode" value="hotkey">
+            <span><strong>Shortcut / right-click only</strong><small>Use <kbd id="opt-selection-kbd">Alt+Shift+S</kbd> or the right-click menu</small></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span class="label">Hold-to-translate key (hover over text)</span>
+          <select id="hover-key" class="select">
+            <option value="alt">Alt key (recommended)</option>
+            <option value="ctrl">Ctrl key</option>
+            <option value="shift">Shift key</option>
+            <option value="off">Off (use Alt+H hover mode instead)</option>
+          </select>
+        </label>
+        <div class="field">
+          <span class="label">Theme</span>
+          <div class="segmented" id="theme-group">
+            <button type="button" data-theme-val="auto">System</button>
+            <button type="button" data-theme-val="light">Light</button>
+            <button type="button" data-theme-val="dark">Dark</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Full page translation</h2>
+      <label class="switch-row">
+        <input type="checkbox" id="show-floating-bar">
+        <span><strong>Show the floating translation ball</strong><small>A small draggable ball on every page — click to translate or restore, drag anywhere, right-click for languages</small></span>
+      </label>
+      <label class="field" style="margin-top:14px">
+        <span class="label">Excluded websites</span>
+        <textarea id="excluded-sites" class="textarea" rows="3" placeholder="github.com&#10;mail.google.com"></textarea>
+        <span class="desc">One domain per line. On these sites, selection auto-translation and hover translation stay off (you can still use the popup manually).</span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Keyboard shortcuts</h2>
+      <div id="shortcuts-list" class="shortcuts"></div>
+      <div class="row-between" style="margin-top:12px">
+        <p class="muted">Tip: double-click any word to select it and get its translation immediately.</p>
+        <button class="btn" id="customize-shortcuts" type="button">Customize shortcuts</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cache &amp; data</h2>
+      <div class="row-between">
+        <p class="muted" id="cache-info">Translations are cached in memory and locally for zero-delay repeat views.</p>
+        <button class="btn danger" id="clear-cache" type="button">Clear translation cache</button>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <span>Page Switcher 1.0 · Instantaneous switching, powered by local caching &amp; multi-engine translation.</span>
+      <a href="https://ko-fi.com/faroukserkini" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a>
+    </footer>
+  </main>
+
+  <script src="../shared/languages.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

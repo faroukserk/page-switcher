@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Switcher</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 128 128" width="26" height="26">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#0891b2"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#g1)"/>
+            <rect x="20" y="26" width="52" height="76" rx="11" fill="#fff" fill-opacity="0.28"/>
+            <rect x="49" y="27" width="58" height="76" rx="12" fill="#fff"/>
+            <path d="M82 38 L63 68 H78 L71 91 L94 59 H78 L85 38 Z" fill="#4f46e5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Page Switcher</h1>
+          <p class="tagline">Instant page &amp; text translation</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="open-options" title="Settings" type="button" aria-label="Open settings">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="hero-card" id="hero-card">
+      <div class="hero-top">
+        <div class="hero-title-wrap">
+          <span class="status-dot" id="status-dot"></span>
+          <span class="hero-title" id="page-status-text">Current page</span>
+        </div>
+        <span class="kbd" id="page-kbd" title="Keyboard shortcut">Alt+Shift+T</span>
+      </div>
+
+      <div class="hero-lang-row">
+        <label for="page-target" class="sr-only">Translate page into</label>
+        <select id="page-target" class="select full"></select>
+      </div>
+
+      <div class="progress-track hidden" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <button class="primary-btn" id="toggle-page-btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+        <span id="toggle-page-label">Translate this page</span>
+      </button>
+
+      <div class="quick-row">
+        <button class="chip-btn" id="hover-mode-btn" type="button" title="Toggle hover-to-translate on this tab (Alt+H)">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>
+          <span id="hover-mode-label">Hover mode: Off</span>
+        </button>
+        <span class="hint-inline" id="page-hint">Shift+hover translated text = original</span>
+      </div>
+    </section>
+
+    <section class="text-card">
+      <div class="section-head">
+        <h2>Translate individual text</h2>
+        <span class="kbd" id="text-kbd" title="Select text on any page, then press">Alt+Shift+S</span>
+      </div>
+
+      <div class="lang-pair">
+        <select id="text-source" class="select" aria-label="Source language"></select>
+        <button class="swap-btn" id="swap-langs" type="button" title="Swap languages" aria-label="Swap languages">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+        </button>
+        <select id="text-target" class="select" aria-label="Target language"></select>
+      </div>
+
+      <textarea id="text-input" class="text-input" rows="2" placeholder="Type or paste any text here…" spellcheck="false"></textarea>
+
+      <div class="output-box" id="text-output-box">
+        <div class="output-meta hidden" id="text-detected"></div>
+        <div class="output-text placeholder" id="text-output">Translation appears instantly as you type</div>
+      </div>
+
+      <div class="text-actions">
+        <button class="mini-btn" id="paste-btn" type="button" title="Paste from clipboard">Paste</button>
+        <button class="mini-btn" id="copy-btn" type="button" title="Copy translation">Copy</button>
+        <span class="spacer"></span>
+        <button class="mini-btn primary-tint" id="show-on-page-btn" type="button" title="Display this translation as a card on the current web page">Show on page</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <label class="inline-select-label" for="selection-mode" title="How text selection behaves on web pages">
+        On select:
+        <select id="selection-mode" class="mini-select">
+          <option value="auto">Auto-translate</option>
+          <option value="icon">Icon button</option>
+          <option value="hotkey">Shortcut only</option>
+        </select>
+      </label>
+      <button class="link-btn" id="footer-options" type="button">All settings →</button>
+    </footer>
+  </div>
+
+  <script src="../shared/languages.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

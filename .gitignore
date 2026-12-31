@@ -1,0 +1,13 @@
+# WorkBuddy / local project data
+.workbuddy-ai/
+*.miora
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Dependencies
+node_modules/
