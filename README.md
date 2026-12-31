@@ -4,7 +4,7 @@
 
 Instantly translate any web page or individual text, then switch back to the original in a single click. A small draggable floating ball on every page makes translation one tap away — Chrome, Edge, and Firefox from one codebase.
 
-[Downloads](#downloads) · [Install](#install) · [How to use](#how-to-use) · [Shortcuts](#keyboard-shortcuts) · [Settings](#settings) · [Permissions & privacy](#permissions--privacy) · [Development](#development)
+[Downloads](#downloads-v100) · [Install](#install) · [How to use](#how-to-use) · [Shortcuts](#keyboard-shortcuts) · [Settings](#settings) · [Permissions & privacy](#permissions--privacy) · [Development](#development)
 
 ![Page Switcher floating ball and language menu](tests/artifacts/ball-menu.png)
 
@@ -12,17 +12,19 @@ Instantly translate any web page or individual text, then switch back to the ori
 
 ## Downloads (v1.0.0)
 
-Ready-to-use packages are in [`dist/`](dist/):
+All versioned, installable packages are attached to the **[v1.0.0 Release](https://github.com/faroukserk/page-switcher/releases/tag/v1.0.0)**. Checksums are in [`SHA256SUMS.txt`](https://github.com/faroukserk/page-switcher/releases/download/v1.0.0/SHA256SUMS.txt).
 
-| Browser | Unpacked folder | Package | Install method |
+| Browser | Installable package | Unpacked ZIP | How to install |
 |---|---|---|---|
-| **Chrome / Chromium** (121+) | [`dist/chrome/`](dist/chrome) | [`page-switcher-chrome.zip`](dist/page-switcher-chrome.zip) | `chrome://extensions` → **Developer mode** → **Load unpacked** |
-| **Microsoft Edge** (121+) | [`dist/edge/`](dist/edge) | [`page-switcher-edge.zip`](dist/page-switcher-edge.zip) | `edge://extensions` → **Developer mode** → **Load unpacked** |
-| **Firefox** (140+) | [`dist/firefox/`](dist/firefox) | [`page-switcher-firefox.xpi`](dist/page-switcher-firefox.xpi) · [ZIP](dist/page-switcher-firefox.zip) | `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → select the folder's `manifest.json` |
+| **Chromium** (Chrome 121+, Brave, Vivaldi, Opera) | **[Page-Switcher-v1.0.0-Chromium.crx](https://github.com/faroukserk/page-switcher/releases/download/v1.0.0/Page-Switcher-v1.0.0-Chromium.crx)** | [ZIP](https://github.com/faroukserk/page-switcher/releases/download/v1.0.0/Page-Switcher-v1.0.0-Chromium.zip) | Open `chrome://extensions` → enable **Developer mode** → drag the `.crx` onto the page. If blocked, extract the ZIP and choose **Load unpacked**. |
+| **Microsoft Edge** (121+) | **[Page-Switcher-v1.0.0-Edge.crx](https://github.com/faroukserk/page-switcher/releases/download/v1.0.0/Page-Switcher-v1.0.0-Edge.crx)** | [ZIP](https://github.com/faroukserk/page-switcher/releases/download/v1.0.0/Page-Switcher-v1.0.0-Edge.zip) | Open `edge://extensions` → enable **Developer mode** → drag the `.crx` onto the page, or extract the ZIP and choose **Load unpacked**. |
+| **Firefox** (140+) | **[Page-Switcher-v1.0.0-Firefox.xpi](https://github.com/faroukserk/page-switcher/releases/download/v1.0.0/Page-Switcher-v1.0.0-Firefox.xpi)** | [ZIP](https://github.com/faroukserk/page-switcher/releases/download/v1.0.0/Page-Switcher-v1.0.0-Firefox.zip) | `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** and select the `.xpi` or the `manifest.json` inside the extracted ZIP. |
 
-> **Firefox note:** the `.xpi` is unsigned for local use. In Firefox Developer Edition / Nightly you can install the `.xpi` directly with `xpinstall.signatures.required = false`. For a permanent install on standard Firefox, upload `page-switcher-firefox.zip` to Mozilla Add-ons (AMO) for signing — the manifest already includes the add-on ID `page-switcher@faroukserkini` and the required `data_collection_permissions` declaration.
+> **About signing:** the `.crx` files are signed with local developer keys that are deliberately never published (`.keys/` is gitignored), so Chromium and Edge may show an "unverified publisher" warning. Extracting the ZIP and using **Load unpacked** is the most reliable alternative. The Firefox `.xpi` is unsigned for the same reason: in Firefox Developer Edition / Nightly you can install it directly with `xpinstall.signatures.required = false`, while permanent installs on standard Firefox require uploading the ZIP to Mozilla Add-ons (AMO) for signing — the Firefox manifest already includes `page-switcher@faroukserkini` and the required `data_collection_permissions` declaration.
 
-### Install directly from this repository
+The same packages also live locally in [`dist/releases/`](dist/releases/), and the ready-to-load unpacked folders are in [`dist/chrome/`](dist/chrome), [`dist/edge/`](dist/edge), and [`dist/firefox/`](dist/firefox).
+
+## Install
 
 1. Download or clone this repo and keep the folder in a permanent location.
 2. **Chrome / Edge:** open `chrome://extensions` or `edge://extensions`, turn on **Developer mode**, click **Load unpacked**, and select the repository root (or `dist/chrome` / `dist/edge`).
@@ -128,8 +130,11 @@ Open the popup's gear icon or **All settings** to configure:
 Requirements: **Node.js** (for syntax checks and tests) and **Python 3** (for packaging). The end-to-end test also uses Microsoft Edge installed at `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe` (edit `EDGE` in `tests/verify.mjs` for another path).
 
 ```bash
-# Build browser-specific folders and archives in dist/
+# Build browser-specific folders and base archives in dist/
 python scripts/build.py
+
+# Build versioned, signed release packages in dist/releases/ (CRX3, XPI, ZIP, SHA256SUMS)
+node scripts/package.mjs 1.0.0
 
 # Static cross-browser MV3 compatibility checks (32 checks)
 node tests/check-compat.mjs
@@ -154,10 +159,12 @@ src/
   content/content.css          Host page styles
   popup/                       Toolbar popup (page toggle + live text translator)
   options/                     Settings page
-scripts/build.py               Builds dist/chrome, dist/edge, dist/firefox and ZIP/XPI packages
+scripts/build.py               Builds dist/chrome, dist/edge, dist/firefox and base archives
+scripts/package.mjs            Builds versioned signed CRX3 / XPI / ZIP release packages
 tests/check-compat.mjs         Static MV3 cross-browser checks
 tests/verify.mjs               Headless Edge CDP end-to-end suite
 tests/artifacts/               Screenshots from the test suite
+dist/releases/                 Versioned, installable packages for GitHub Releases
 dist/                          Built, ready-to-load packages
 ```
 

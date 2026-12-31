@@ -2,6 +2,10 @@
 .workbuddy-ai/
 *.miora
 
+# Private CRX signing keys (never publish)
+.keys/
+.pack-*
+
 # Editor / OS files
 .DS_Store
 Thumbs.db

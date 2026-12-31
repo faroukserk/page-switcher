@@ -1,0 +1,6 @@
+002c5c95c782f9d309470648ef2a3e34027cdd552c72ff584691747f404c76fe  Page-Switcher-v1.0.0-Chromium.crx
+be8b97178c779fba035eb8e8076d4a6bafd3274cbcfbd0a81231218a7a2c821e  Page-Switcher-v1.0.0-Chromium.zip
+e604fd742e9daae61038d3d931ea1a1c8fd867f94fa0b42e7e9226b1e9081893  Page-Switcher-v1.0.0-Edge.crx
+1154d3773964a82adb10e5cdf36150712a8ecbbe49c30a3aa57c8efc0996761a  Page-Switcher-v1.0.0-Edge.zip
+e7e5b40a4d7fc839a0570b7a91977112ef48e353c845fc2b89e8d11da32cb2a0  Page-Switcher-v1.0.0-Firefox.zip
+7a6ee8300731979305fc448f836562f70f0cf7ecbf278a9d73408e18213fc373  Page-Switcher-v1.0.0-Firefox.xpi
